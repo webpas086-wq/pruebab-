@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eceae6">
+<meta name="color-scheme" content="light">
+<title>Savore Parfums · Perfumería en Tijuana</title>
+<meta name="description" content="Perfumería en Tijuana. Explora la colección en 3D y pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<noscript><style>.rv,.paso{opacity:1!important}.hero h1 .l>span{transform:none!important}</style></noscript>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<canvas id="c3d" aria-hidden="true"></canvas>
+<div class="fb" id="fb" aria-hidden="true"></div>
+
+<header id="cab">
+  <a href="#inicio" class="logo wide">Savore Parfums</a>
+  <nav aria-label="Principal">
+    <a href="#notas">Notas</a>
+    <a href="#coleccion">Colección</a>
+    <a href="#asesor">Asesor</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a href="#" class="pedir" data-wa>Pedir</a>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="estado" id="estado" role="status"><i></i><span>Revisando horario…</span></div>
+  <h1 class="wide"><span class="l"><span style="--i:0">Deja huella</span></span><span class="l"><span style="--i:1">sin decir</span></span><span class="l"><span style="--i:2">una palabra</span></span></h1>
+  <div class="acc">
+    <a href="#coleccion" class="btn">Ver colección <span class="f">→</span></a>
+    <a href="#" id="pedirSauvage" class="enlace" target="_blank" rel="noopener">Pedir Dior Sauvage <span class="f">→</span></a>
+  </div>
+  <div class="pie"><span>01 — <b>Dior Sauvage</b> · $2,450.00</span><span class="scroll">Scroll <i></i></span></div>
+</section>
+
+<section id="catalogo">
+  <span class="eti rv">Catálogo</span>
+  <div class="cat-top"><h2 class="wide rv">Elige<br>tu huella</h2><span class="cuenta" id="cuenta"></span></div>
+  <label class="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca por perfume o marca…" aria-label="Buscar perfume" autocomplete="off"></label>
+  <div class="barra">
+    <div class="chips" id="filtrosCat" role="group" aria-label="Filtrar por género">
+      <button class="chip on" data-f="todos" aria-pressed="true">Todos</button>
+      <button class="chip" data-f="hombre" aria-pressed="false">Hombre</button>
+      <button class="chip" data-f="mujer" aria-pressed="false">Mujer</button>
+      <button class="chip" data-f="unisex" aria-pressed="false">Unisex</button>
+    </div>
+    <select id="ord" class="orden" aria-label="Ordenar">
+      <option value="cat">Orden del catálogo</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option>
+    </select>
+  </div>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<section id="notas">
+  <div class="paso"><span class="n">01 / SALIDA</span><h3 class="wide">Bergamota</h3><p>Lo primero que se percibe: una apertura fresca, brillante y llena de energía.</p></div>
+  <div class="paso"><span class="n">02 / CORAZÓN</span><h3 class="wide">Pimienta</h3><p>El carácter de la fragancia. Aparece después y le da intensidad y personalidad.</p></div>
+  <div class="paso"><span class="n">03 / FONDO</span><h3 class="wide">Ámbar</h3><p>La huella final: cálida y duradera, la que se queda en la piel durante horas.</p></div>
+</section>
+
+<section id="coleccion">
+  <div class="cab">
+    <span class="eti rv">Colección</span>
+    <h2 class="wide rv">Elige<br>tu huella</h2>
+    <div class="filtros rv" id="filtros" role="tablist">
+      <button class="on" data-f="todos" role="tab" aria-selected="true">Todos</button>
+      <button data-f="mujer" role="tab" aria-selected="false">Mujer</button>
+      <button data-f="hombre" role="tab" aria-selected="false">Hombre</button>
+    </div>
+  </div>
+  <div class="lista" id="lista"></div>
+</section>
+
+<section id="asesor">
+  <div class="mitad der">
+    <span class="eti rv">Asesor</span>
+    <h2 class="wide rv">Encuentra<br>tu fragancia</h2>
+    <div class="q rv">¿Para quién es?</div>
+    <div class="opts rv" id="optP"><button class="opt" data-v="mujer">Para ella</button><button class="opt" data-v="hombre">Para él</button></div>
+    <div class="q rv">¿Para qué momento?</div>
+    <div class="opts rv" id="optM"><button class="opt" data-v="dia">De día</button><button class="opt" data-v="noche">De noche</button></div>
+    <div class="res" id="res">Elige una opción en cada pregunta.</div>
+  </div>
+</section>
+
+<section id="contacto">
+  <span class="eti rv">Contacto</span>
+  <h2 class="wide rv">Visítanos</h2>
+  <div class="datos">
+    <div class="dato rv"><h3>Dirección</h3><p>Calle Principal #123, Tijuana, B.C.</p></div>
+    <div class="dato rv"><h3>Horario</h3><p>Lun a Dom: 12:00 – 22:00</p></div>
+    <div class="dato rv"><h3>Pedidos</h3><p>Respondemos por WhatsApp.</p><a class="btn" data-wa href="#" target="_blank" rel="noopener">Escríbenos <span class="f">→</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Savore Parfums</span><span>Tijuana, B.C.</span></footer>
+
+<dialog id="dlg" aria-label="Detalle de fragancia">
+  <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+  <div class="det">
+    <div class="vit" id="dVit"></div>
+    <div class="info">
+      <span class="eti" id="dFam"></span>
+      <h3 class="wide" id="dNom"></h3>
+      <p id="dDesc"></p>
+      <div class="notas" id="dNotas"></div>
+      <span class="precio" id="dPrecio"></span>
+      <a class="btn" id="dPedir" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span class="f">→</span></a>
+    </div>
+  </div>
+</dialog>
+
+<button class="bolsa" id="bolsa" type="button" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8zM9 8a3 3 0 016 0"/></svg><span class="n" id="nBolsa">0</span></button>
+<dialog id="carro" aria-label="Mi pedido">
+  <div class="c-head"><h3 class="wide">Mi pedido</h3><button class="cerrar" id="cerrarC" aria-label="Cerrar" style="position:static">✕</button></div>
+  <div class="c-body" id="cLista"></div>
+  <div class="c-foot">
+    <div class="c-tot"><span>Total</span><strong id="cTotal">$0</strong></div>
+    <a class="btn" id="cEnviar" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span class="f">→</span></a>
+    <button class="enlace" id="cVaciar" type="button">Vaciar pedido</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="et">Escríbenos</span>
+  <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
